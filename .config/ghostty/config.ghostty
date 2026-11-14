@@ -7,12 +7,15 @@ quit-after-last-window-closed = true
 confirm-close-surface = false
 
 window-decoration = none
+window-padding-x = 0
+window-padding-y = 0
 cursor-style-blink = false
 adjust-cursor-thickness = 2
 
 background = #fdf6e3
 foreground = #657b83
 cursor-color = #586e75
+faint-opacity = 0.7
 
 selection-background = #475b62
 selection-foreground = #eae3cb
