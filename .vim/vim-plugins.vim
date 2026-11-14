@@ -105,7 +105,8 @@ Plug 'tpope/vim-sleuth'
 
 function! LoadVimSleuth()
   if exists("b:is_minified_file") && b:is_minified_file
-    let g:sleuth_heuristics = 0
+    let b:sleuth_heuristics = 0
+    let b:sleuth_modelines = 0
   endif
 endfunction
 augroup minifiedSleuthLoad

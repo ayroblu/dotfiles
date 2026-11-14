@@ -6,6 +6,9 @@ function! BufferTextExceedsLimit() abort
   if exists('b:is_minified_file')
     return b:is_minified_file
   endif
+  if getfsize(@%) > 1500000
+    return 1
+  endif
   let lines = getline(1, '$')
   for line in lines
     if len(line) > 1000
@@ -14,6 +17,9 @@ function! BufferTextExceedsLimit() abort
   endfor
   return 0
 endfunction
+if has('nvim')
+  lua require('bigfile')
+endif
 augroup minifiedCheck
   autocmd!
   autocmd BufNewFile,BufReadPost,FileType * let b:is_minified_file = BufferTextExceedsLimit()
