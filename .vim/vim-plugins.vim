@@ -161,6 +161,7 @@ Plug 'xolox/vim-session'
 let g:session_autosave = 'yes'
 let g:session_autoload = 'no'
 let g:session_default_overwrite = 1
+set sessionoptions-=folds
 " Basically you just care about :OpenSession, don't worry about anything else
 " Sometimes you need to worry about :DeleteSession
 
