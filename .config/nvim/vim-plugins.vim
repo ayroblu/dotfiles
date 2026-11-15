@@ -44,7 +44,7 @@ Plug 'folke/flash.nvim'
 autocmd ColorScheme * highlight FlashLabel guifg=#ffffff guibg=#ff0000
 
 Plug 'kevinhwang91/promise-async'
-Plug 'kevinhwang91/nvim-ufo'
+Plug 'ayroblu/nvim-ufo'
 
 Plug 'petertriho/nvim-scrollbar'
 

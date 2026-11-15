@@ -58,8 +58,10 @@ lua <<EOF
 require('plugins-setup')
 require('commands')
 EOF
-set foldmethod=expr
-set foldexpr=v:lua.vim.treesitter.foldexpr()
+" set foldmethod=expr
+" set foldexpr=v:lua.vim.treesitter.foldexpr()
+set foldmethod=manual "ufo does this so don't double do it
+
 " https://github.com/neovim/neovim/issues/28132
 " set foldexpr="v:lua.vim.treesitter.foldexpr()"
 "https://www.reddit.com/r/neovim/comments/seq0q1/plugin_request_autofolding_file_imports_using/
