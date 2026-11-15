@@ -12,6 +12,18 @@ local function enable(name, bin)
     skipped_servers[name] = bin .. " not installed"
     return
   end
+  local root_dir = config.root_dir
+  vim.lsp.config(name, {
+    root_dir = function(bufnr, on_dir)
+      if vim.b[bufnr].large_file then
+        return
+      end
+      if type(root_dir) == "function" then
+        return root_dir(bufnr, on_dir)
+      end
+      on_dir(root_dir)
+    end,
+  })
   vim.lsp.enable(name)
 end
 

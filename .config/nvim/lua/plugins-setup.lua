@@ -64,7 +64,7 @@ if tsm_success then
 
   require('ufo').setup({
     provider_selector = function(bufnr, filetype, buftype)
-      if filetype == 'bigfile' then
+      if filetype == 'bigfile' or vim.b[bufnr].large_file then
         return ''
       end
       return { 'treesitter', 'indent' }
