@@ -6,8 +6,11 @@ function! BufferTextExceedsLimit() abort
   if exists('b:is_minified_file')
     return b:is_minified_file
   endif
-  if getfsize(@%) > 1500000
+  if getfsize(@%) > 10000000
     return 1
+  endif
+  if has('nvim')
+    return luaeval('vim.iter(vim.api.nvim_buf_get_lines(0, 0, -1, false)):any(function(l) return #l > 1000 end)') ? 1 : 0
   endif
   let lines = getline(1, '$')
   for line in lines

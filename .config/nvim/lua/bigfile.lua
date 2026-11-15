@@ -41,6 +41,10 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function(ev)
     local path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(ev.buf), ":p")
     if has_long_lines(ev.buf, vim.fn.getfsize(path)) then
+      vim.opt_local.wrap = false
+      vim.cmd("silent! NoMatchParen")
+      vim.api.nvim_create_autocmd("BufEnter", { group = group, buffer = ev.buf, command = "silent! NoMatchParen" })
+      vim.api.nvim_create_autocmd("BufLeave", { group = group, buffer = ev.buf, command = "silent! DoMatchParen" })
       return
     end
     local ft = vim.filetype.match({ buf = ev.buf, filename = path }) or ""
