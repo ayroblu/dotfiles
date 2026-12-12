@@ -184,8 +184,8 @@ setup-tmux-session() {
   local dir="${2:-$HOME/workspace/$session}"
 
   if [ ! -d "$dir" ]; then
-    echo "$dir does not exist" >&2
-    return 1
+    echo "skipping session $session: $dir does not exist" >&2
+    return 0
   fi
 
   tmux has-session -t "$session" 2>/dev/null || tmux new-session -d -s "$session" -n "$session" -c "$dir"
@@ -197,8 +197,8 @@ setup-tmux-window() {
   local dir="${3:-$HOME/workspace/$window}"
 
   if [ ! -d "$dir" ]; then
-    echo "$dir does not exist" >&2
-    return 1
+    echo "skipping window $window: $dir does not exist" >&2
+    return 0
   fi
 
   tmux list-windows -t "$session" -F '#{window_name}' | grep -qxF "$window" || tmux new-window -d -t "$session:" -n "$window" -c "$dir"
