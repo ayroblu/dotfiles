@@ -42,6 +42,7 @@ Table of Contents
 - [Emacs](#emacs)
 - [Remote pbcopy (deprecated)](#remote-pbcopy-deprecated)
 - [Auto Fetch](#auto-fetch)
+- [Hotkeys](#hotkeys)
 - [Print to ReMarkable](#print-to-remarkable)
 - [Safari](#safari)
 - [ShellGPT with Grok](#shellgpt-with-grok)
@@ -426,6 +427,21 @@ You can run it manually with
 ```sh
 launchctl start local.autoFetch
 ```
+
+Hotkeys
+-------
+
+`hotkeys/main.swift` is a small background program for global hotkeys:
+
+- ⌃⌥⌘0: lay out windows across screens (terminals on the main screen, Slack on the smallest, the rest on the other one)
+- ⌃⌥0 to ⌃⌥3: move the focused window to that desktop. Needs the "Switch to Desktop N" (⌃N) shortcuts enabled in System Settings -> Keyboard -> Keyboard Shortcuts -> Mission Control
+- ⌃⌥⌘⇧E or ⌃⌥⇧F17: move the mouse to the centre of the focused window
+
+```sh
+bash scripts/setup_hotkeys.sh
+```
+
+This builds `~/bin/hotkeys` and starts it at login with launchd. On first run macOS asks to allow `hotkeys` in System Settings -> Privacy & Security -> Accessibility. Rerun the script after editing the source. The script signs the binary with the first code signing certificate in the keychain so the permission survives rebuilds; with no certificate, macOS asks for the permission again after every rebuild.
 
 Print to ReMarkable
 -------------------
