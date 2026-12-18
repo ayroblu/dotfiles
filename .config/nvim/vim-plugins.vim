@@ -91,6 +91,7 @@ Plug 'stevearc/oil.nvim'
 " lsp
 Plug 'stevearc/conform.nvim'
 Plug 'neovim/nvim-lspconfig'
+Plug '~/ws/bazel-demo/rust-code/skel/nvim', { 'as': 'skel' }
 " Plug 'stevearc/flow-coverage.nvim'
 "autocmd FileType css,graphql,html,javascript,javascriptreact,json,less,markdown,scss,typescript,typescriptreact,yaml autocmd BufWritePre <buffer> Prettier
 Plug 'dmmulroy/tsc.nvim'

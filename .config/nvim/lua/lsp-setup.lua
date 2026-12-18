@@ -353,6 +353,7 @@ local function setupLsp()
     })
   end
   enable('rust_analyzer')
+  enable('skel')
 
   -- brew install ccls
   enable('ccls')
